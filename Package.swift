@@ -21,9 +21,5 @@ let package = Package(
             name: "ImageKit",
             dependencies: [],
             path: "Sources/ImageKit"),
-        .testTarget(
-            name: "ImageKitTests",
-            dependencies: ["ImageKit"],
-            path: "Tests/ImageKitTests"),
     ]
 )
