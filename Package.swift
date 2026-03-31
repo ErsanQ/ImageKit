@@ -3,28 +3,27 @@ import PackageDescription
 
 let package = Package(
     name: "ImageKit",
+    defaultLocalization: "en",
     platforms: [
         .iOS(.v14),
-        .macOS(.v11)
+        .macOS(.v11),
+        .tvOS(.v14),
+        .watchOS(.v7)
     ],
     products: [
-        .library(name: "ImageKit", targets: ["ImageKit"])
+        .library(
+            name: "ImageKit",
+            targets: ["ImageKit"]),
     ],
-    dependencies: [
-        .package(path: "../DesignSystemKit"),
-        .package(path: "../HapticKit"),
-        .package(path: "../SkeletonUI"),
-        .package(path: "../GlassKit")
-    ],
+    dependencies: [],
     targets: [
         .target(
             name: "ImageKit",
-            dependencies: [
-                "DesignSystemKit",
-                "HapticKit",
-                "SkeletonUI",
-                "GlassKit"
-            ]
-        )
+            dependencies: [],
+            path: "Sources/ImageKit"),
+        .testTarget(
+            name: "ImageKitTests",
+            dependencies: ["ImageKit"],
+            path: "Tests/ImageKitTests"),
     ]
 )

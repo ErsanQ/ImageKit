@@ -4,7 +4,12 @@ import HapticKit
 import SkeletonUI
 import GlassKit
 
+#if canImport(UIKit)
+import UIKit
+#endif
+
 /// A premium asynchronous image component for the ErsanQ ecosystem.
+@MainActor
 public struct ErsanAsyncImage: View {
     private let url: URL?
     private let contentMode: ContentMode
@@ -38,7 +43,9 @@ public struct ErsanAsyncImage: View {
                     .transition(.opacity.combined(with: .scale(scale: 0.95)))
                     .onAppear {
                         if !hasLoaded && useHaptics {
+                            #if os(iOS)
                             Haptic.play(.success)
+                            #endif
                             hasLoaded = true
                         }
                     }
@@ -47,7 +54,6 @@ public struct ErsanAsyncImage: View {
                     .fill(Ersan.Color.glassWhite)
                     .skeleton(isLoading: showSkeleton)
             } else {
-                // Placeholder / Error state
                 ZStack {
                     Ersan.Gradient.surface
                     Image(systemName: "photo")
