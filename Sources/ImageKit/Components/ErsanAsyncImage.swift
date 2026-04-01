@@ -1,3 +1,4 @@
+#if canImport(SwiftUI)
 import SwiftUI
 #if canImport(DesignSystemKit)
 import DesignSystemKit
@@ -109,11 +110,11 @@ public struct ErsanAsyncImage: View {
         #else
         .clipShape(RoundedRectangle(cornerRadius: 12))
         #endif
-        .animation(.interactiveSpring(response: 0.4, dampingFraction: 0.7), value: loader.image)
-        .task {
-            if url != nil {
-                await loader.load()
-            }
+        .animation(.interactiveSpring(response: 0.4, dampingFraction: 0.7), value: hasLoaded)
+        .onAppear {
+            guard url != nil else { return }
+            Task { await loader.load() }
         }
     }
 }
+#endif

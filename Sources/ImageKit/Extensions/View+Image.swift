@@ -1,3 +1,4 @@
+#if canImport(SwiftUI)
 import SwiftUI
 import DesignSystemKit
 import GlassKit
@@ -42,3 +43,4 @@ public extension View {
         self.modifier(ErsanImageModifier(style: style))
     }
 }
+#endif

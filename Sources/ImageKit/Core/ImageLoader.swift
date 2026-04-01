@@ -1,11 +1,19 @@
+#if canImport(SwiftUI)
 import Foundation
 import SwiftUI
 import Combine
+#if canImport(UIKit)
+import UIKit
+public typealias PlatformImage = UIImage
+#elseif canImport(AppKit)
+import AppKit
+public typealias PlatformImage = NSImage
+#endif
 
 /// An actor-isolated image loader that handles network requests and caching.
 @MainActor
 public class ErsanImageLoader: ObservableObject {
-    @Published public var image: UIImage?
+    @Published public var image: PlatformImage?
     @Published public var isLoading = false
     @Published public var error: Error?
     
@@ -30,7 +38,7 @@ public class ErsanImageLoader: ObservableObject {
         
         do {
             let (data, _) = try await URLSession.shared.data(from: url)
-            guard let downloadedImage = UIImage(data: data) else {
+            guard let downloadedImage = PlatformImage(data: data) else {
                 throw URLError(.badServerResponse)
             }
             
@@ -42,3 +50,4 @@ public class ErsanImageLoader: ObservableObject {
         }
     }
 }
+#endif

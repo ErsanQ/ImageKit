@@ -1,11 +1,17 @@
+#if canImport(SwiftUI)
 import Foundation
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 /// A high-performance singleton for image caching in the ErsanQ ecosystem.
 public final class ErsanImageCache {
     public static let shared = ErsanImageCache()
     
-    private let cache = NSCache<NSURL, UIImage>()
+    private let cache = NSCache<NSURL, PlatformImage>()
     
     private init() {
         // Limit cache to 100MB roughly (100 images @ 1MB)
@@ -14,12 +20,12 @@ public final class ErsanImageCache {
     }
     
     /// Retrieve an image from the cache.
-    public func image(for url: URL) -> UIImage? {
+    public func image(for url: URL) -> PlatformImage? {
         return cache.object(forKey: url as NSURL)
     }
     
     /// Insert an image into the cache.
-    public func insert(_ image: UIImage, for url: URL) {
+    public func insert(_ image: PlatformImage, for url: URL) {
         cache.setObject(image, forKey: url as NSURL)
     }
     
@@ -28,3 +34,4 @@ public final class ErsanImageCache {
         cache.removeAllObjects()
     }
 }
+#endif

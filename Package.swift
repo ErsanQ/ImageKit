@@ -16,11 +16,17 @@ let package = Package(
             name: "ImageKit",
             targets: ["ImageKit"]),
     ],
-    dependencies: [],
+    dependencies: [
+        .package(path: "../DesignSystemKit"),
+        .package(path: "../GlassKit")
+    ],
     targets: [
         .target(
             name: "ImageKit",
-            dependencies: [],
+            dependencies: [
+                "DesignSystemKit",
+                "GlassKit"
+            ],
             path: "Sources/ImageKit"),
     ]
 )
